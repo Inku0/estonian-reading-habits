@@ -91,12 +91,13 @@ def visualize_is_reader_predictions(data: tp.DataFrame[PredictedAndActualQ1]):
     for row in range(2):
         for column in range(2):
             vmax = cm[correct].max() if correct[row, column] else cm[~correct].max()
+            print(cm[row, column] / vmax)
             ax.text(
                 column, row, cm[row, column],
                 ha="center",
                 va="center",
                 weight="bold",
-                color="white" if (cm[row, column] / vmax) > 0.01 else "black",
+                color="white" if (cm[row, column] / vmax) > 0.14 else "black",
             )
 
     ax.set_xticks([0, 1], ["Reader", "Non-reader"])
