@@ -7,10 +7,10 @@ from sklearn.model_selection import train_test_split
 
 from Answer import (
     AnswerParts1_2_3_4_5_6_NotQ11,
-    BinaryYesOrNo,
     CompleteAnswer,
     FeatureImportance,
-    PredictedAndActualQ11, HowManyBooksReadInTheLastSixMonths,
+    HowManyBooksReadInTheLastSixMonths,
+    PredictedAndActualQ11,
 )
 
 labels = {
