@@ -91,7 +91,6 @@ def visualize_is_reader_predictions(data: tp.DataFrame[PredictedAndActualQ1]):
     for row in range(2):
         for column in range(2):
             vmax = cm[correct].max() if correct[row, column] else cm[~correct].max()
-            print(cm[row, column] / vmax)
             ax.text(
                 column, row, cm[row, column],
                 ha="center",
@@ -106,6 +105,7 @@ def visualize_is_reader_predictions(data: tp.DataFrame[PredictedAndActualQ1]):
     ax.set_ylabel("Actual")
     ax.set_title("Do you read books?")
     fig.tight_layout()
+    plt.savefig("is_reader.svg", format="svg")
     plt.show()
 
 def find_best_params_for_catboost(data: tp.DataFrame[AnswerParts1_6WithQ1_V445_Q3a15_Q3a14]) -> dict[str, dict[str, str]]:
@@ -124,7 +124,7 @@ def find_best_params_for_catboost(data: tp.DataFrame[AnswerParts1_6WithQ1_V445_Q
         random_state=0,
     )
     search_results: dict[str, dict[str, str]] = is_reader_predictor.grid_search(
-        X=data.transform(AnswerParts1_6_NoQ1_V445_Q3a15_Q3a14).dataframe,
+        X=data.transform(AnswerParts1_6_NoQ1_V445_Q3a15_Q3a14).dataframe, # # catboost does its own splitting
         y=data.with_columns(
             data.s.Q1.map(binary_is_reader)
         )[data.s.Q1].to_list(),

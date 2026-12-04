@@ -56,7 +56,7 @@ def train_predict_habits(X_train: tp.DataFrame[AnswerParts1_2_3_4_5_6_NotQ11], y
     habits_predictor = CatBoostClassifier(
         verbose=False,
         random_state=0,
-        border_count=32,
+        border_count=64,
         random_strength=0.45,
         depth=6,
         auto_class_weights="Balanced",
@@ -76,6 +76,31 @@ def predict_habits(habits_predictor: CatBoostClassifier, X_test: tp.DataFrame[An
     }
     results = tp.DataFrame(PredictedAndActualQ11, as_dict)  # ty: ignore[no-matching-overload]
     return results  # ty: ignore[invalid-return-type]
+
+def find_best_params_for_catboost_habits(data: tp.DataFrame[CompleteAnswer]) -> dict[str, dict[str, str]]:
+    grid = {
+        "learning_rate": [0.01, 0.1],
+        "depth": [5, 6, 7],
+        "l2_leaf_reg": [9, 10, 11],
+        "iterations": [500, 1000],
+        "border_count": [16, 32, 64],
+        # "random_strength": [0.45, 0.5, 0.55],
+        # "bagging_temperature": [0, 0.1, 0.5],
+        "auto_class_weights": ["None", "Balanced"]
+    }
+    is_reader_predictor = CatBoostClassifier(
+        verbose=True,
+        random_state=0,
+    )
+    search_results: dict[str, dict[str, str]] = is_reader_predictor.grid_search(
+        X=data.transform(AnswerParts1_2_3_4_5_6_NotQ11).dataframe, # catboost does its own splitting
+        y=data[data.s.Q11_1].to_list(),
+        verbose=True,
+        partition_random_seed=0,
+        param_grid=grid
+    )
+    print(search_results)
+    return search_results
 
 def visualize_predict_habits(data: tp.DataFrame[PredictedAndActualQ11]):
     actual = data[data.s.Actual].to_list()
@@ -111,7 +136,8 @@ def visualize_predict_habits(data: tp.DataFrame[PredictedAndActualQ11]):
     ax.set_ylabel("Actual")
     ax.set_title("How many books have you read in the last six months?")
     fig.tight_layout()
+    plt.savefig("habits.svg", format="svg")
     plt.show()
-    
+
 def habits_PCA(habits_predictor: CatBoostClassifier) -> tp.DataFrame[FeatureImportance]:
     return habits_predictor.get_feature_importance(prettified=True)
