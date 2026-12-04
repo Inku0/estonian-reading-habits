@@ -130,13 +130,13 @@ def visualize_predict_habits(data: tp.DataFrame[PredictedAndActualQ11]):
                 color="white" if (cm[row, column] / vmax) > 0.5 else "black",
             )
 
-    ax.set_xticks(list(labels), list(labels.values()))
-    ax.set_yticks(list(labels), list(labels.values()))
-    ax.set_xlabel("Predicted")
-    ax.set_ylabel("Actual")
-    ax.set_title("How many books have you read in the last six months?")
+    ax.set_xticks(list(labels), list(labels.values()), color="black")
+    ax.set_yticks(list(labels), list(labels.values()), color="black")
+    ax.set_xlabel("Predicted", color="black")
+    ax.set_ylabel("Actual", color="black")
+    ax.set_title("How many books have you read in the last six months?", color="black")
     fig.tight_layout()
-    plt.savefig("habits.svg", format="svg")
+    plt.savefig("habits.svg", format="svg", transparent=True)
     plt.show()
 
 def habits_PCA(habits_predictor: CatBoostClassifier) -> tp.DataFrame[FeatureImportance]:

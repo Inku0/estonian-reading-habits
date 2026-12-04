@@ -99,13 +99,13 @@ def visualize_is_reader_predictions(data: tp.DataFrame[PredictedAndActualQ1]):
                 color="white" if (cm[row, column] / vmax) > 0.14 else "black",
             )
 
-    ax.set_xticks([0, 1], ["Reader", "Non-reader"])
-    ax.set_yticks([0, 1], ["Reader", "Non-reader"])
-    ax.set_xlabel("Predicted")
-    ax.set_ylabel("Actual")
-    ax.set_title("Do you read books?")
+    ax.set_xticks([0, 1], ["Reader", "Non-reader"], color="black")
+    ax.set_yticks([0, 1], ["Reader", "Non-reader"], color="black")
+    ax.set_xlabel("Predicted", color="black")
+    ax.set_ylabel("Actual", color="black")
+    ax.set_title("Do you read books?", color="black")
     fig.tight_layout()
-    plt.savefig("is_reader.svg", format="svg")
+    plt.savefig("is_reader.svg", format="svg", transparent=True)
     plt.show()
 
 def find_best_params_for_catboost(data: tp.DataFrame[AnswerParts1_6WithQ1_V445_Q3a15_Q3a14]) -> dict[str, dict[str, str]]:
