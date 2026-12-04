@@ -1,8 +1,19 @@
 # Analyzing Estonians' reading habits
 
+## What is this for?
+This project is for training classification models that predict (goal 1a) if a person is a reader or not, and (goal 1b) if they are a reader, then how many books they've read in the last six months.
+Furthermore, the project is for analyzing which of the questionnaire's questions play the greatest role (goal 2 aka Principal Component Analysis) in determining the aforementioned predictions.
+The results could prove useful in an educational context for predicting which students might not be readers, understanding why they don't read, and how to help them.
+
+## Structure
+- The main goals and their results are in `main.ipynb`.
+- `Answer.py` holds the typing information and shapes for the dataset's dataframe.
+  - `polars` dataframe typing uses `typol`
+- `is_reader_util.py` contains the code responsible for training, predicting, and visualizing the classification model for goal 1a.
+- `habits_util.py` similar code for goal 1b.
+
 ## How to run
-I recommend using `uv sync` to first install the dependencies, then use your preferred Jupyter notebook environment 
-to run the code cells in `main.ipynb`.
+I recommend using `uv sync` to first install the dependencies, then use your preferred Jupyter notebook environment to run the code cells in `main.ipynb`.
 
 Due to a recent major update to `polars`, `typol` does not work without a tiny patch, which is included in the file named `fix-typol.patch`.
 To apply this patch, use `patch -p0 < fix-typol.patch`. The patch modifies `frame.py` under `.venv/lib/python3.14/site-packages/typol/` to remove a deprecated import and method.
